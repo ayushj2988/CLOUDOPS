@@ -1,0 +1,32 @@
+<%- include('../partials/header') %>
+
+<div class="page-head">
+  <div>
+    <h1><%= student.name %></h1>
+    <p class="text-muted mb-0">Student ID <%= student.id %></p>
+  </div>
+  <div class="d-flex gap-2">
+    <a href="/students/<%= student.id %>/edit" class="btn btn-outline-secondary btn-sm">Edit</a>
+    <button type="button" class="btn btn-outline-danger btn-sm"
+            data-bs-toggle="modal" data-bs-target="#deleteModal"
+            data-delete-url="/students/<%= student.id %>/delete"
+            data-delete-name="<%= student.name %>">Delete</button>
+  </div>
+</div>
+
+<section class="panel form-panel">
+  <dl class="detail-list mb-0">
+    <dt>Student ID</dt><dd><%= student.id %></dd>
+    <dt>Name</dt><dd><%= student.name %></dd>
+    <dt>Email</dt><dd><%= student.email %></dd>
+    <dt>Course</dt><dd><%= student.course %></dd>
+    <dt>Marks</dt><dd><%= formatMarks(student.marks) %></dd>
+    <dt>Created</dt><dd><%= formatDate(student.createdAt) %></dd>
+    <dt>Last updated</dt><dd><%= formatDate(student.updatedAt) %></dd>
+  </dl>
+</section>
+
+<p class="mt-3"><a href="/" class="btn btn-link btn-sm px-0">Back to dashboard</a></p>
+
+<%- include('../partials/delete-modal') %>
+<%- include('../partials/footer') %>

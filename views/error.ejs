@@ -1,0 +1,11 @@
+<%- include('partials/header') %>
+
+<div class="page-head">
+  <h1><%= status === 404 ? 'Page not found' : 'Something went wrong' %></h1>
+</div>
+<section class="panel form-panel">
+  <p class="mb-3"><%= message %></p>
+  <a href="/" class="btn btn-primary btn-sm">Back to dashboard</a>
+</section>
+
+<%- include('partials/footer') %>

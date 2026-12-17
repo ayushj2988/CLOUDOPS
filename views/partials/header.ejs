@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= title %> | Student Management</title>
+  <link rel="stylesheet" href="/vendor/bootstrap/css/bootstrap.min.css">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar">
+    <a href="/" class="brand">Student Management</a>
+    <nav class="sidebar-nav" aria-label="Main">
+      <a href="/" class="<%= active === 'dashboard' ? 'active' : '' %>">Dashboard</a>
+      <a href="/students/new" class="<%= active === 'new' ? 'active' : '' %>">Add student</a>
+    </nav>
+  </aside>
+  <main class="content">

@@ -1,0 +1,101 @@
+<%- include('partials/header') %>
+
+<div class="page-head">
+  <div>
+    <h1>Dashboard</h1>
+    <p class="text-muted mb-0">Overview of all student records.</p>
+  </div>
+  <a href="/students/new" class="btn btn-primary btn-sm">Add student</a>
+</div>
+
+<% if (success) { %>
+  <div class="alert alert-success alert-dismissible fade show" role="alert">
+    <%= success %>
+    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+  </div>
+<% } %>
+
+<section class="stat-grid" aria-label="Summary">
+  <div class="stat-card">
+    <div class="stat-label">Total students</div>
+    <div class="stat-value"><%= stats.totalStudents %></div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-label">Total courses</div>
+    <div class="stat-value"><%= stats.totalCourses %></div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-label">Average marks</div>
+    <div class="stat-value"><%= stats.averageMarks === null ? '-' : Number(stats.averageMarks).toFixed(1) %></div>
+  </div>
+</section>
+
+<section class="panel">
+  <form method="get" action="/" class="filter-bar" id="filterForm">
+    <div class="filter-search">
+      <label for="q" class="visually-hidden">Search students</label>
+      <input type="search" class="form-control form-control-sm" id="q" name="q" value="<%= q %>"
+             placeholder="Search by name, email or ID">
+    </div>
+    <div class="filter-course">
+      <label for="course" class="visually-hidden">Filter by course</label>
+      <select class="form-select form-select-sm" id="course" name="course">
+        <option value="">All courses</option>
+        <% courses.forEach(function (c) { %>
+          <option value="<%= c %>" <%= c === course ? 'selected' : '' %>><%= c %></option>
+        <% }) %>
+      </select>
+    </div>
+    <button type="submit" class="btn btn-outline-primary btn-sm">Search</button>
+    <% if (q || course) { %><a href="/" class="btn btn-link btn-sm">Clear</a><% } %>
+  </form>
+
+  <% if (students.length === 0) { %>
+    <div class="empty-state">
+      <% if (q || course) { %>
+        <p class="mb-2">No students match your search.</p>
+        <a href="/" class="btn btn-outline-primary btn-sm">Clear filters</a>
+      <% } else { %>
+        <p class="mb-2">There are no student records yet.</p>
+        <a href="/students/new" class="btn btn-primary btn-sm">Add the first student</a>
+      <% } %>
+    </div>
+  <% } else { %>
+    <div class="table-responsive">
+      <table class="table table-hover align-middle mb-0">
+        <thead>
+          <tr>
+            <th scope="col">Student ID</th>
+            <th scope="col">Name</th>
+            <th scope="col">Email</th>
+            <th scope="col">Course</th>
+            <th scope="col" class="text-end">Marks</th>
+            <th scope="col" class="text-end">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% students.forEach(function (s) { %>
+            <tr>
+              <td><%= s.id %></td>
+              <td><a href="/students/<%= s.id %>" class="link-name"><%= s.name %></a></td>
+              <td><%= s.email %></td>
+              <td><%= s.course %></td>
+              <td class="text-end"><%= formatMarks(s.marks) %></td>
+              <td class="text-end text-nowrap">
+                <a href="/students/<%= s.id %>/edit" class="btn btn-outline-secondary btn-sm">Edit</a>
+                <button type="button" class="btn btn-outline-danger btn-sm"
+                        data-bs-toggle="modal" data-bs-target="#deleteModal"
+                        data-delete-url="/students/<%= s.id %>/delete"
+                        data-delete-name="<%= s.name %>">Delete</button>
+              </td>
+            </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+    <div class="table-foot">Showing <%= students.length %> of <%= stats.totalStudents %> students</div>
+  <% } %>
+</section>
+
+<%- include('partials/delete-modal') %>
+<%- include('partials/footer') %>

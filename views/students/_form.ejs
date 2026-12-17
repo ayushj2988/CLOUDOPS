@@ -1,0 +1,33 @@
+<form method="post" action="<%= action %>" id="studentForm" novalidate class="panel form-panel">
+  <div class="mb-3">
+    <label for="name" class="form-label">Name</label>
+    <input type="text" id="name" name="name" class="form-control<%= errors.name ? ' is-invalid' : '' %>"
+           value="<%= student.name %>" maxlength="100" required>
+    <div class="invalid-feedback"><%= errors.name || '' %></div>
+  </div>
+  <div class="mb-3">
+    <label for="email" class="form-label">Email</label>
+    <input type="email" id="email" name="email" class="form-control<%= errors.email ? ' is-invalid' : '' %>"
+           value="<%= student.email %>" maxlength="254" required>
+    <div class="invalid-feedback"><%= errors.email || '' %></div>
+  </div>
+  <div class="mb-3">
+    <label for="course" class="form-label">Course</label>
+    <input type="text" id="course" name="course" class="form-control<%= errors.course ? ' is-invalid' : '' %>"
+           value="<%= student.course %>" maxlength="100" list="courseList" autocomplete="off" required>
+    <datalist id="courseList">
+      <% courses.forEach(function (c) { %><option value="<%= c %>"><% }) %>
+    </datalist>
+    <div class="invalid-feedback"><%= errors.course || '' %></div>
+  </div>
+  <div class="mb-4">
+    <label for="marks" class="form-label">Marks (0 to 100)</label>
+    <input type="number" id="marks" name="marks" class="form-control<%= errors.marks ? ' is-invalid' : '' %>"
+           value="<%= student.marks %>" min="0" max="100" step="any" required>
+    <div class="invalid-feedback"><%= errors.marks || '' %></div>
+  </div>
+  <div class="d-flex gap-2">
+    <button type="submit" class="btn btn-primary btn-sm"><%= submitLabel %></button>
+    <a href="<%= cancelUrl %>" class="btn btn-outline-secondary btn-sm">Cancel</a>
+  </div>
+</form>
